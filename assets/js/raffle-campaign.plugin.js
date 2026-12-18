@@ -2,6 +2,7 @@
    Jacks of All Trades — Raffle Campaign Engine (Command Center plugin)
    File: assets/js/raffle-campaign.plugin.js
    Generated: 2026-09-14 19:32 UTC
+   Updated: 2026-12-18 UTC  |  Online ticket sales off: drafts point to the raffle page, tickets in person only
 
    An AI marketing engine for the 50/50 raffle. Nova (the Communications agent)
    DRAFTS multi-channel content — Instagram / Facebook / X / LinkedIn posts,
@@ -25,7 +26,6 @@
   const DRAW_ISO = (A.RAFFLE && A.RAFFLE.drawingDateISO) || "2026-12-28T21:15:00-05:00";
   const RAFFLE_URL = (location.origin && location.origin.startsWith("http"))
     ? location.origin + "/raffle.html" : "https://joatamp.org/raffle.html";
-  const ZEFFY = (A.ORG && A.ORG.zeffyUrl) || "https://www.zeffy.com/en-US/ticketing/jacks-of-all-trades-community-development";
 
   const CHANNELS = [
     ["instagram", "Instagram"], ["facebook", "Facebook"], ["x", "X / Twitter"],
@@ -89,7 +89,7 @@
       `- Winner takes home ${winner} (the 50% share; it grows with every ticket). An equal amount funds the home renovation.`,
       "- Drawing: LIVE at Ford Field, Detroit — Dec 28, 2026 (Lions vs. Giants, MNF halftime).",
       "- Ticket tiers: $1 = 1, $20 = 30, $50 = 70, $100 = 150 entries. 18+ and Michigan resident to enter.",
-      `- Buy / enter (official, tax-receipt): ${ZEFFY}`,
+      "- Tickets are sold IN PERSON ONLY (online sales are closed). Never tell people to buy online or include a checkout link.",
       `- Raffle page: ${RAFFLE_URL}`,
       `- ${days} days remain until the draw.`,
       "",
@@ -129,7 +129,7 @@
       let when = now + off * 86400000; if (when > drawMs) when = drawMs;
       return {
         campaign_tag: TAG, channel: ch, title: String(it.title || "").slice(0, 300),
-        body: String(it.body).slice(0, 5000), cta_url: ZEFFY,
+        body: String(it.body).slice(0, 5000), cta_url: RAFFLE_URL,
         audience: OPT_IN_CH[ch] ? "opt-in only" : "public",
         scheduled_at: new Date(when).toISOString(), status: "draft", drafted_by: "Nova (AI)",
         meta: it.hashtags ? { hashtags: String(it.hashtags) } : null,
