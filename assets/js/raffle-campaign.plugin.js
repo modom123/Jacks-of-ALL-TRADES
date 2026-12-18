@@ -2,7 +2,7 @@
    Jacks of All Trades — Raffle Campaign Engine (Command Center plugin)
    File: assets/js/raffle-campaign.plugin.js
    Generated: 2026-09-14 19:32 UTC
-   Updated: 2026-12-18 UTC  |  Online ticket sales off: drafts point to the raffle page, tickets in person only
+   Updated: 2026-12-18 UTC  |  Drafts always point to the raffle page (online sales follow the Marketing On/Off switch)
 
    An AI marketing engine for the 50/50 raffle. Nova (the Communications agent)
    DRAFTS multi-channel content — Instagram / Facebook / X / LinkedIn posts,
@@ -89,7 +89,7 @@
       `- Winner takes home ${winner} (the 50% share; it grows with every ticket). An equal amount funds the home renovation.`,
       "- Drawing: LIVE at Ford Field, Detroit — Dec 28, 2026 (Lions vs. Giants, MNF halftime).",
       "- Ticket tiers: $1 = 1, $20 = 30, $50 = 70, $100 = 150 entries. 18+ and Michigan resident to enter.",
-      "- Tickets are sold IN PERSON ONLY (online sales are closed). Never tell people to buy online or include a checkout link.",
+      "- To get tickets, send people to the raffle page below. Never include any other checkout or payment link.",
       `- Raffle page: ${RAFFLE_URL}`,
       `- ${days} days remain until the draw.`,
       "",
