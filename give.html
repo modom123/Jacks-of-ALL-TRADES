@@ -13,6 +13,7 @@
   GoFundMe (shown when ORG.gofundmeUrl is set in config.js).
   Supporters can start their own fundraiser here (approved by staff).
   Setup: supabase/setup_social_fundraising_2026-09-29_2230.sql
+  Updated: 2026-12-18 16:13 UTC  |  Zeffy buttons/QR follow the online-sales On/Off switch (Command Center -> Marketing; default Off)
 -->
 <html lang="en">
 <head>
@@ -103,8 +104,9 @@
 
       <div class="give-card">
         <h2 style="margin:0">Give in 30 seconds</h2>
-        <p class="text-soft" style="margin:.3rem 0 0">Pick an amount &mdash; you'll finish on our secure Zeffy page (Apple&nbsp;Pay, Google&nbsp;Pay, card). 100% reaches the mission, and your tax receipt is emailed automatically.</p>
-        <div class="amounts">
+        <p class="text-soft" style="margin:.3rem 0 0" data-sales="offline">Give by Cash App or Zelle below &mdash; 100% reaches the mission. Email <a href="mailto:info@joatamp.org">info@joatamp.org</a> for a receipt.</p>
+        <p class="text-soft" style="margin:.3rem 0 0" data-sales="online" hidden>Pick an amount &mdash; you'll finish on our secure Zeffy page (Apple&nbsp;Pay, Google&nbsp;Pay, card). 100% reaches the mission, and your tax receipt is emailed automatically.</p>
+        <div class="amounts" data-sales="online" hidden>
           <button type="button" data-amt="25">$25</button>
           <button type="button" data-amt="50">$50</button>
           <button type="button" data-amt="100">$100</button>
@@ -112,7 +114,7 @@
           <button type="button" data-amt="500">$500</button>
           <button type="button" data-amt="other">Other</button>
         </div>
-        <p class="text-soft" style="font-size:.85rem;margin:0" id="g-what">$25 buys a box of tile &middot; $50 a bundle of shingles &middot; $100 a day of trades training &middot; $250 a replacement window &middot; $500 a new water heater (approximate).</p>
+        <p class="text-soft" style="font-size:.85rem;margin:0" id="g-what" data-sales="online" hidden>$25 buys a box of tile &middot; $50 a bundle of shingles &middot; $100 a day of trades training &middot; $250 a replacement window &middot; $500 a new water heater (approximate).</p>
 
         <div class="alt-ways">
           <a href="https://cash.app/$JacksAllTrades" target="_blank" rel="noopener" data-method="cashapp">
@@ -222,6 +224,7 @@
 
   // Give buttons → Zeffy (amount is entered on Zeffy's secure page)
   document.querySelectorAll("[data-amt]").forEach((b) => b.addEventListener("click", () => {
+    if (A.onlineSales !== true) return; // online sales switch is Off
     track("donate", "zeffy-" + b.dataset.amt);
     window.open(ZEFFY, "_blank", "noopener");
   }));

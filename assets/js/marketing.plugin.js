@@ -71,12 +71,12 @@
         ${kpi("Days to Ford Field draw", daysToDraw(), "target", "")}
       </div>
 
-      <div class="panel"><div class="panel-head"><h3>Online raffle ticket sales</h3>
+      <div class="panel"><div class="panel-head"><h3>Online sales (Zeffy)</h3>
         <span class="pill" style="background:${s.raffle_online_sales === true ? "var(--success)" : "var(--navy-900)"};color:#fff">${s.raffle_online_sales === true ? "ON" : "OFF"}</span></div><div class="panel-body">
         <form id="mkt-sales">
           <label class="switch-row" style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
-            <input type="checkbox" name="raffle_online_sales" ${s.raffle_online_sales === true ? "checked" : ""}> <span>Let people buy raffle tickets online (Zeffy checkout on the raffle page)</span></label>
-          <p class="form-note" style="margin:0 0 .9rem">Off = the raffle page shows &ldquo;in-person sales only&rdquo; with no buy buttons. On = the Zeffy &ldquo;Buy raffle tickets&rdquo; buttons come back.</p>
+            <input type="checkbox" name="raffle_online_sales" ${s.raffle_online_sales === true ? "checked" : ""}> <span>Turn on Zeffy across the website (raffle tickets, Donate buttons and Zeffy QR codes)</span></label>
+          <p class="form-note" style="margin:0 0 .9rem">Off = no Zeffy buttons, links or QR codes anywhere on the site; raffle tickets are in person only and giving is by Cash App / Zelle. On = every Zeffy button and QR code comes back.</p>
           <button class="btn btn-primary" type="submit">Save</button>
         </form>
       </div></div>

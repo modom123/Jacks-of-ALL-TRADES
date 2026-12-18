@@ -339,3 +339,6 @@ p { margin: 0 0 1em; }
   color: var(--navy-900, #062a40); font-weight: 650; font-size: .9rem; cursor: pointer; text-decoration: none; }
 .share-btn:hover { background: var(--alt, #f5f7fb); }
 .share-btn svg { width: 18px; height: 18px; }
+
+/* Online-sales On/Off switch (2026-12-18 16:13 UTC): hidden Zeffy/in-person blocks stay hidden even on .btn/.qr-card */
+[data-sales][hidden]{display:none!important}
