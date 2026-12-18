@@ -3,6 +3,7 @@
    File: assets/js/main.js
    Generated: 2026-09-03 16:32 UTC  |  joatamp.org redesign
    Updated: 2026-09-14 02:04 UTC  |  Added Command-Center-controlled promo bar (marketing_settings)
+   Updated: 2026-12-18 16:13 UTC  |  Site-wide online-sales On/Off switch: [data-sales=online|offline] (default Off)
 
    Handles: mobile nav, sticky-nav state, scroll reveal, animated counters,
    before/after slider, raffle countdown, and live figures from Supabase
@@ -173,6 +174,28 @@
   }
   document.addEventListener("joat:db-ready", loadPromoBar);
   if (window.JOAT && "configured" in window.JOAT) loadPromoBar();
+
+  /* ---- Online sales On/Off switch (Command Center -> Marketing) -----------
+     Every Zeffy button, link and QR is marked data-sales="online" and starts
+     hidden; in-person / Off text is data-sales="offline". Only an explicit
+     marketing_settings.raffle_online_sales = true shows the Zeffy pieces, so
+     if the setting can't load the site stays Off. */
+  let salesChecked = false;
+  async function applySalesSwitch() {
+    const db = window.JOAT && window.JOAT.db;
+    if (salesChecked || !db) return;
+    salesChecked = true;
+    let on = false;
+    try {
+      const { data } = await db.from("marketing_settings").select("raffle_online_sales").eq("id", 1).maybeSingle();
+      on = !!(data && data.raffle_online_sales === true);
+    } catch (e) { on = false; }
+    window.JOAT.onlineSales = on;
+    document.querySelectorAll('[data-sales="online"]').forEach((el) => { el.hidden = !on; });
+    document.querySelectorAll('[data-sales="offline"]').forEach((el) => { el.hidden = on; });
+  }
+  document.addEventListener("joat:db-ready", applySalesSwitch);
+  if (window.JOAT && window.JOAT.db) applySalesSwitch();
 
   /* ---- Shop: render merch grid + order-form product list from config ------ */
   function loadMerch() {

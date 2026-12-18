@@ -9,6 +9,7 @@
   Updated: 2026-12-15 UTC  |  Removed raffle QR code from the page (turned off)
   Updated: 2026-12-18 UTC  |  Turned off online raffle checkout (Zeffy buttons removed; in-person sales only)
   Updated: 2026-12-18 UTC  |  Online sales now an On/Off switch (Command Center -> Marketing); Off by default
+  Updated: 2026-12-18 16:13 UTC  |  Raffle QR restored (On only); Zeffy pieces follow the online-sales On/Off switch (Command Center -> Marketing; default Off)
 -->
 <html lang="en">
 <head>
@@ -30,7 +31,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;650;750;800;850&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/main.css">
-<style>[data-sales][hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -76,8 +76,9 @@
           <p class="text-soft" style="margin:0 0 .8rem;max-width:400px">Online ticket sales are closed. Get your tickets in person from our team.</p>
           <div class="hero-cta" style="margin:0"><a class="btn btn-primary btn-lg" href="#buy">How to get tickets</a><a class="btn btn-ghost btn-lg" href="contact.html">Contact us</a></div>
           </div>
+          <img data-sales="online" hidden src="assets/img/raffle-qr_2026-12-18_1613.png" alt="Scan to enter the 50/50 raffle" style="width:132px;height:132px;border-radius:14px;background:#fff;padding:8px;flex:none;box-shadow:var(--shadow-md)">
           <div data-sales="online" hidden>
-          <p class="text-soft" style="margin:0 0 .8rem;max-width:400px">Tap below to enter now. Secure checkout in seconds.</p>
+          <p class="text-soft" style="margin:0 0 .8rem;max-width:400px">Scan with your phone camera to enter now &mdash; or tap below. Secure checkout in seconds.</p>
           <div class="hero-cta" style="margin:0"><a class="btn btn-primary btn-lg" href="https://www.zeffy.com/en-US/ticketing/jacks-of-all-trades-community-development" target="_blank" rel="noopener">Buy raffle tickets</a><a class="btn btn-ghost btn-lg" href="#buy">See ticket tiers</a></div>
           </div>
         </div>
@@ -162,11 +163,12 @@
             <a class="btn btn-white" href="contact.html">Contact us &rarr;</a>
           </div>
         </div>
-        <div class="qr-card" data-sales="online" hidden style="grid-template-columns:1fr" data-reveal data-delay="1">
+        <div class="qr-card" data-sales="online" hidden data-reveal data-delay="1">
+          <img src="assets/img/raffle-qr_2026-12-18_1613.png" alt="QR code linking to the Zeffy raffle checkout">
           <div>
-            <span class="pill" style="background:rgba(255,255,255,.12);color:#fff">Enter online</span>
-            <h4 style="margin-top:.7rem">Enter from your phone</h4>
-            <p>Open the raffle on your device &mdash; then pick a tier and check out.</p>
+            <span class="pill" style="background:rgba(255,255,255,.12);color:#fff">Scan to enter</span>
+            <h4 style="margin-top:.7rem">Point your phone camera here</h4>
+            <p>Scan the code to open the raffle on your device &mdash; then pick a tier and check out. Great for sharing at events and pop-up booths.</p>
             <a class="btn btn-white" href="https://www.zeffy.com/en-US/ticketing/jacks-of-all-trades-community-development" target="_blank" rel="noopener">zeffy.com &rarr;</a>
           </div>
         </div>
@@ -350,28 +352,5 @@
 <script type="module" src="assets/js/supabase-client.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/forms.js"></script>
-<script>
-/* Online raffle sales switch (Command Center -> Marketing -> Online raffle ticket sales).
-   Reads marketing_settings.raffle_online_sales. Off unless it is explicitly true,
-   so if the setting can't load, the page stays in-person only. */
-(function () {
-  "use strict";
-  let done = false;
-  async function apply() {
-    const db = window.JOAT && window.JOAT.db;
-    if (done || !db) return;
-    done = true;
-    let on = false;
-    try {
-      const { data } = await db.from("marketing_settings").select("raffle_online_sales").eq("id", 1).maybeSingle();
-      on = !!(data && data.raffle_online_sales === true);
-    } catch (e) { on = false; }
-    document.querySelectorAll('[data-sales="online"]').forEach((el) => { el.hidden = !on; });
-    document.querySelectorAll('[data-sales="offline"]').forEach((el) => { el.hidden = on; });
-  }
-  document.addEventListener("joat:db-ready", apply);
-  if (window.JOAT && window.JOAT.db) apply();
-})();
-</script>
 </body>
 </html>
