@@ -2,6 +2,7 @@
    Jacks of All Trades — Marketing Plugin for the Command Center
    File: assets/js/marketing.plugin.js
    Generated: 2026-09-14 02:04 UTC
+   Updated: 2026-12-18 UTC  |  Added On/Off switch for online raffle ticket sales (raffle_online_sales, default Off)
 
    Adds a "Marketing" section to the Command Center to CONTROL the public site
    promo bar (on/off, message, CTA) and FOLLOW the $100K campaign: live pot,
@@ -21,7 +22,7 @@
   const DEFAULTS = {
     id: 1, banner_enabled: true,
     banner_message: "Win 50% of the pot — rebuild a Detroit home. Drawing Dec 28 at Ford Field.",
-    banner_cta_label: "Buy raffle tickets", banner_cta_url: "raffle.html", show_pot: true,
+    banner_cta_label: "Buy raffle tickets", banner_cta_url: "raffle.html", show_pot: true, raffle_online_sales: false,
     goal: 100000, emails_sent: 0, posts_published: 0, sponsors_secured: 0, media_mentions: 0,
   };
 
@@ -69,6 +70,16 @@
         ${kpi("Gross raised", money(r.gross_raised || 0), "mega", "")}
         ${kpi("Days to Ford Field draw", daysToDraw(), "target", "")}
       </div>
+
+      <div class="panel"><div class="panel-head"><h3>Online raffle ticket sales</h3>
+        <span class="pill" style="background:${s.raffle_online_sales === true ? "var(--success)" : "var(--navy-900)"};color:#fff">${s.raffle_online_sales === true ? "ON" : "OFF"}</span></div><div class="panel-body">
+        <form id="mkt-sales">
+          <label class="switch-row" style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+            <input type="checkbox" name="raffle_online_sales" ${s.raffle_online_sales === true ? "checked" : ""}> <span>Let people buy raffle tickets online (Zeffy checkout on the raffle page)</span></label>
+          <p class="form-note" style="margin:0 0 .9rem">Off = the raffle page shows &ldquo;in-person sales only&rdquo; with no buy buttons. On = the Zeffy &ldquo;Buy raffle tickets&rdquo; buttons come back.</p>
+          <button class="btn btn-primary" type="submit">Save</button>
+        </form>
+      </div></div>
 
       <div class="dash-2">
         <div class="panel"><div class="panel-head"><h3>Site promo bar</h3></div><div class="panel-body">
@@ -125,6 +136,11 @@
         show_pot: f.show_pot.checked,
       });
     };
+    view.querySelector("#mkt-sales").onsubmit = async (e) => {
+      e.preventDefault();
+      await saveSettings(hub, { raffle_online_sales: e.target.raffle_online_sales.checked });
+      renderMarketing(hub);
+    };
     view.querySelector("#mkt-metrics").onsubmit = async (e) => {
       e.preventDefault();
       const f = e.target;
@@ -155,6 +171,7 @@
           ${hub.kpi("Live pot", hub.money(r.pot_total || 0), "ticket", "")}
           ${hub.kpi("Days to draw", daysToDraw(), "target", "")}
           ${hub.kpi("Promo bar", on, "mega", "")}
+          ${hub.kpi("Online ticket sales", s.raffle_online_sales === true ? "On" : "Off", "ticket", "")}
         </div></div>`);
   }
 

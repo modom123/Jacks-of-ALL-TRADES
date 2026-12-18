@@ -8,6 +8,7 @@
   Updated: 2026-09-14 13:55 UTC  |  Added QR + Buy tickets quick-buy at the top of the hero
   Updated: 2026-12-15 UTC  |  Removed raffle QR code from the page (turned off)
   Updated: 2026-12-18 UTC  |  Turned off online raffle checkout (Zeffy buttons removed; in-person sales only)
+  Updated: 2026-12-18 UTC  |  Online sales now an On/Off switch (Command Center -> Marketing); Off by default
 -->
 <html lang="en">
 <head>
@@ -29,6 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;650;750;800;850&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/theme.css">
 <link rel="stylesheet" href="assets/css/main.css">
+<style>[data-sales][hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -70,8 +72,14 @@
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,3vw,28px);margin-top:1.8rem" data-reveal data-delay="1">
         <div>
+          <div data-sales="offline">
           <p class="text-soft" style="margin:0 0 .8rem;max-width:400px">Online ticket sales are closed. Get your tickets in person from our team.</p>
           <div class="hero-cta" style="margin:0"><a class="btn btn-primary btn-lg" href="#buy">How to get tickets</a><a class="btn btn-ghost btn-lg" href="contact.html">Contact us</a></div>
+          </div>
+          <div data-sales="online" hidden>
+          <p class="text-soft" style="margin:0 0 .8rem;max-width:400px">Tap below to enter now. Secure checkout in seconds.</p>
+          <div class="hero-cta" style="margin:0"><a class="btn btn-primary btn-lg" href="https://www.zeffy.com/en-US/ticketing/jacks-of-all-trades-community-development" target="_blank" rel="noopener">Buy raffle tickets</a><a class="btn btn-ghost btn-lg" href="#buy">See ticket tiers</a></div>
+          </div>
         </div>
       </div>
     </div>
@@ -111,7 +119,7 @@
       <div class="section-head center" style="margin:clamp(48px,7vw,80px) auto clamp(28px,4vw,44px)" data-reveal>
         <span class="eyebrow" style="justify-content:center">Choose your entry</span>
         <h2>Ticket pricing tiers</h2>
-        <p class="lead">More entries, more impact. 100% of proceeds fund the mission. Tickets are sold in person only.</p>
+        <p class="lead">More entries, more impact. 100% of proceeds fund the mission. <span data-sales="offline">Tickets are sold in person only.</span><span data-sales="online" hidden>Zeffy&rsquo;s zero-fee platform means nothing is skimmed off the top.</span></p>
       </div>
       <div class="tiers">
         <div class="tier" data-reveal><div class="price"><sup>$</sup>1</div><div class="entries">1 Ticket<span>Every entry counts</span></div><a class="btn btn-ghost btn-block" href="#buy">Select</a></div>
@@ -122,7 +130,7 @@
 
       <!-- How to get tickets (online checkout turned off 2026-12-18) -->
       <div id="buy" class="split" style="margin-top:clamp(48px,7vw,80px)">
-        <div data-reveal>
+        <div data-reveal data-sales="offline">
           <img src="assets/img/logo-jack.png" alt="Jack of All Trades" style="width:132px;height:auto;display:block;margin-bottom:1.2rem">
           <span class="eyebrow">In-person sales only</span>
           <h2>Online checkout is turned off</h2>
@@ -134,12 +142,32 @@
           </ul>
           <a class="btn btn-primary btn-lg" style="margin-top:1.6rem" href="contact.html">Contact us about tickets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="qr-card" style="grid-template-columns:1fr" data-reveal data-delay="1">
+        <div data-reveal data-sales="online" hidden>
+          <img src="assets/img/logo-jack.png" alt="Jack of All Trades" style="width:132px;height:auto;display:block;margin-bottom:1.2rem">
+          <span class="eyebrow">Secure checkout</span>
+          <h2>Buy your tickets in seconds</h2>
+          <p class="lead">Complete your entry through our Zeffy checkout &mdash; Apple&nbsp;Pay, Google&nbsp;Pay, and debit/credit accepted. You'll receive instant email confirmation with your ticket count.</p>
+          <ul class="checklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100% of your contribution reaches the mission (zero platform fees)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instant digital receipt &mdash; tax-deductible where applicable</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Winner announced live at Ford Field &mdash; Lions vs. Giants, Monday Night Football halftime (December 28, 2026)</li>
+          </ul>
+          <a class="btn btn-primary btn-lg" style="margin-top:1.6rem" href="https://www.zeffy.com/en-US/ticketing/jacks-of-all-trades-community-development" target="_blank" rel="noopener">Open secure Zeffy checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="qr-card" data-sales="offline" style="grid-template-columns:1fr" data-reveal data-delay="1">
           <div>
             <span class="pill" style="background:rgba(255,255,255,.12);color:#fff">Online sales closed</span>
             <h4 style="margin-top:.7rem">Find us in person</h4>
             <p>Online checkout is turned off. Stop by our raffle booth to pick a tier and buy your tickets.</p>
             <a class="btn btn-white" href="contact.html">Contact us &rarr;</a>
+          </div>
+        </div>
+        <div class="qr-card" data-sales="online" hidden style="grid-template-columns:1fr" data-reveal data-delay="1">
+          <div>
+            <span class="pill" style="background:rgba(255,255,255,.12);color:#fff">Enter online</span>
+            <h4 style="margin-top:.7rem">Enter from your phone</h4>
+            <p>Open the raffle on your device &mdash; then pick a tier and check out.</p>
+            <a class="btn btn-white" href="https://www.zeffy.com/en-US/ticketing/jacks-of-all-trades-community-development" target="_blank" rel="noopener">zeffy.com &rarr;</a>
           </div>
         </div>
       </div>
@@ -164,7 +192,7 @@
       <div class="section-head center" style="margin-inline:auto" data-reveal>
         <span class="eyebrow" style="justify-content:center">Prefer to give directly?</span>
         <h2>Support the mission with Cash App or Zelle</h2>
-        <p class="lead">Not up for the raffle? You can still fuel the work. <b>These are direct donations &mdash; they are not raffle entries and do not earn tickets.</b> To enter the 50/50, buy tickets in person from our team.</p>
+        <p class="lead">Not up for the raffle? You can still fuel the work. <b>These are direct donations &mdash; they are not raffle entries and do not earn tickets.</b> To enter the 50/50, <span data-sales="offline">buy tickets in person from our team.</span><span data-sales="online" hidden>use the official Zeffy checkout above.</span></p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;max-width:760px;margin:.4rem auto 0">
         <div class="card" style="flex:1 1 300px;display:flex;gap:1rem;align-items:center" data-reveal>
@@ -322,5 +350,28 @@
 <script type="module" src="assets/js/supabase-client.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/forms.js"></script>
+<script>
+/* Online raffle sales switch (Command Center -> Marketing -> Online raffle ticket sales).
+   Reads marketing_settings.raffle_online_sales. Off unless it is explicitly true,
+   so if the setting can't load, the page stays in-person only. */
+(function () {
+  "use strict";
+  let done = false;
+  async function apply() {
+    const db = window.JOAT && window.JOAT.db;
+    if (done || !db) return;
+    done = true;
+    let on = false;
+    try {
+      const { data } = await db.from("marketing_settings").select("raffle_online_sales").eq("id", 1).maybeSingle();
+      on = !!(data && data.raffle_online_sales === true);
+    } catch (e) { on = false; }
+    document.querySelectorAll('[data-sales="online"]').forEach((el) => { el.hidden = !on; });
+    document.querySelectorAll('[data-sales="offline"]').forEach((el) => { el.hidden = on; });
+  }
+  document.addEventListener("joat:db-ready", apply);
+  if (window.JOAT && window.JOAT.db) apply();
+})();
+</script>
 </body>
 </html>
