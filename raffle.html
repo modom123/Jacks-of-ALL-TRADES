@@ -11,6 +11,7 @@
   Updated: 2026-12-18 UTC  |  Online sales now an On/Off switch (Command Center -> Marketing); Off by default
   Updated: 2026-12-18 16:13 UTC  |  Raffle QR restored (On only); Zeffy pieces follow the online-sales On/Off switch (Command Center -> Marketing; default Off)
   Updated: 2026-12-30 06:09 UTC  |  Added 1st annual raffle winner feature, linked to the winners history on updates.html
+  Updated: 2026-12-30 06:16 UTC  |  Dec 28, 2026 drawing is complete; upcoming-draw wording now says next raffle coming soon
 -->
 <html lang="en">
 <head>
@@ -23,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jacks of All Trades Community Development">
 <meta property="og:title" content="50/50 Neighborhood Revitalization Raffle — Win Half the Pot">
-<meta property="og:description" content="Win 50% of the pot. The other half rebuilds a Detroit home. Drawing live Dec 28 at Ford Field. Every ticket rebuilds a block.">
+<meta property="og:description" content="Win 50% of the pot. The other half rebuilds a Detroit home. Next raffle coming soon. Every ticket rebuilds a block.">
 <meta property="og:url" content="https://joatamp.org/raffle.html">
 <meta property="og:image" content="https://joatamp.org/assets/img/raffle-booth-fordfield_2026-09-13_1636.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -112,23 +113,18 @@
 
   <section class="section">
     <div class="container">
-      <!-- Countdown + pot -->
+      <!-- Next raffle. When a date is set, a live countdown and pot can return here:
+           main.js still drives [data-countdown="ISO date"] with [data-cd=d|h|m|s], and [data-pot]. -->
       <div class="grid grid-2" style="align-items:stretch;gap:clamp(20px,3vw,36px)">
         <div class="card" style="display:flex;flex-direction:column;justify-content:center" data-reveal>
-          <span class="pill live">Drawing live &middot; winner notified by phone &amp; email</span>
-          <h3 style="margin:1rem 0 .3rem">Winner takes home</h3>
-          <div style="font-size:clamp(2.6rem,7vw,4rem);font-weight:850;letter-spacing:-.03em;color:var(--navy-900);line-height:1"><span data-pot>$12,480</span></div>
-          <p class="text-soft" style="margin-top:.4rem">The winner&rsquo;s guaranteed prize (the 50% share) &mdash; and it grows with every ticket. An equal amount rebuilds a Detroit home.</p>
+          <h3 style="margin:0 0 .3rem">Winner takes home</h3>
+          <div style="font-size:clamp(2.6rem,7vw,4rem);font-weight:850;letter-spacing:-.03em;color:var(--navy-900);line-height:1">50%</div>
+          <p class="text-soft" style="margin-top:.4rem">Half the pot goes to the winner, and it grows with every ticket. An equal amount rebuilds a Detroit home.</p>
         </div>
-        <div class="card" data-reveal data-delay="1">
-          <h3 style="margin-bottom:1rem">Drawing countdown</h3>
-          <p class="text-soft" style="margin-top:-.6rem">Drawing date: <strong>December 28, 2026</strong> &middot; live on Monday Night Football at Ford Field</p>
-          <div data-countdown="2026-12-28T21:15:00-05:00" style="display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:1rem">
-            <div class="tier" style="padding:1rem .4rem"><div class="price" data-cd="d" style="font-size:2rem">00</div><span class="text-soft" style="font-size:.78rem">Days</span></div>
-            <div class="tier" style="padding:1rem .4rem"><div class="price" data-cd="h" style="font-size:2rem">00</div><span class="text-soft" style="font-size:.78rem">Hours</span></div>
-            <div class="tier" style="padding:1rem .4rem"><div class="price" data-cd="m" style="font-size:2rem">00</div><span class="text-soft" style="font-size:.78rem">Minutes</span></div>
-            <div class="tier" style="padding:1rem .4rem"><div class="price" data-cd="s" style="font-size:2rem">00</div><span class="text-soft" style="font-size:.78rem">Seconds</span></div>
-          </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center" data-reveal data-delay="1">
+          <h3 style="margin:0 0 .3rem">Next raffle coming soon</h3>
+          <p class="text-soft">We&rsquo;ll post the next drawing date right here. Sign up and we&rsquo;ll let you know when it&rsquo;s set.</p>
+          <div style="margin-top:1rem"><a class="btn btn-primary" href="#raffle-updates">Get raffle updates</a></div>
         </div>
       </div>
 
@@ -155,7 +151,7 @@
           <ul class="checklist">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100% of proceeds reach the mission</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Buy from a team member at our raffle booth</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Winner announced live at Ford Field &mdash; Lions vs. Giants, Monday Night Football halftime (December 28, 2026)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Next drawing date coming soon</li>
           </ul>
           <a class="btn btn-primary btn-lg" style="margin-top:1.6rem" href="contact.html">Contact us about tickets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
@@ -167,7 +163,7 @@
           <ul class="checklist">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100% of your contribution reaches the mission (zero platform fees)</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instant digital receipt &mdash; tax-deductible where applicable</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Winner announced live at Ford Field &mdash; Lions vs. Giants, Monday Night Football halftime (December 28, 2026)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Next drawing date coming soon</li>
           </ul>
           <a class="btn btn-primary btn-lg" style="margin-top:1.6rem" href="https://www.zeffy.com/en-US/ticketing/jacks-of-all-trades-community-development" target="_blank" rel="noopener">Open secure Zeffy checkout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
@@ -251,8 +247,8 @@
       <div class="split">
         <div data-reveal>
           <span class="eyebrow">Stay in the loop</span>
-          <h2>Get raffle updates &mdash; pot milestones &amp; the live draw</h2>
-          <p class="lead">Be the first to know when the pot jumps and when we go live at Ford Field. Pick how you&rsquo;d like to hear from us.</p>
+          <h2 id="raffle-updates" style="scroll-margin-top:110px">Get raffle updates &mdash; pot milestones &amp; the live draw</h2>
+          <p class="lead">Be the first to know when the next raffle date is set and when the pot jumps. Pick how you&rsquo;d like to hear from us.</p>
         </div>
         <div class="card" data-reveal data-delay="1">
           <form data-collection="marketing_consent" data-success="You're in! Watch for updates — reply STOP anytime to opt out of texts.">
@@ -281,7 +277,7 @@
 <script>
 (function () {
   var url = location.href.split("#")[0];
-  var text = "Win 50% of the pot — rebuild a Detroit home with Jacks of All Trades. Drawing Dec 28 at Ford Field!";
+  var text = "Win 50% of the pot — rebuild a Detroit home with Jacks of All Trades. Next raffle coming soon!";
   var u = encodeURIComponent(url), t = encodeURIComponent(text + " " + url);
   var row = document.getElementById("raffle-share");
   if (!row) return;

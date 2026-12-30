@@ -4,6 +4,7 @@
    Generated: 2026-09-03 16:32 UTC  |  joatamp.org redesign
    Updated: 2026-09-14 02:04 UTC  |  Added Command-Center-controlled promo bar (marketing_settings)
    Updated: 2026-12-18 16:13 UTC  |  Site-wide online-sales On/Off switch: [data-sales=online|offline] (default Off)
+   Updated: 2026-12-30 06:16 UTC  |  Live-stream label is ignored once the date written in it has passed
 
    Handles: mobile nav, sticky-nav state, scroll reveal, animated counters,
    before/after slider, raffle countdown, and live figures from Supabase
@@ -252,6 +253,13 @@
     return u && (u.media_type === "video" || (u.video_url && /\.(mp4|webm|ogg)(\?|$)/i.test(u.video_url)));
   }
 
+  // True when a label such as "Next live: Mon, Dec 28, 2026" names a day already past.
+  function labelIsPast(label) {
+    const m = /([A-Z][a-z]{2,8})\.? (\d{1,2}), (\d{4})/.exec(label);
+    const end = m ? new Date(`${m[1]} ${m[2]}, ${m[3]} 23:59:59`).getTime() : NaN;
+    return end < Date.now();
+  }
+
   async function loadLiveStream() {
     const slot = $("[data-livestream]"); const db = window.JOAT && window.JOAT.db;
     if (!slot || !db) return;
@@ -264,7 +272,7 @@
             <span class="live-badge"><span class="dot"></span> Live now</span>
             <span style="color:#cfe3f2;font-size:.9rem">${esc(data.title || "We're live")}</span></div>
           <div class="media-embed"><iframe src="${esc(data.embed_url)}" title="${esc(data.title || "Live stream")}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
-      } else if (data.scheduled_label) {
+      } else if (data.scheduled_label && !labelIsPast(data.scheduled_label)) {
         const label = slot.querySelector('[style*="cfe3f2"]');
         if (label) label.textContent = data.scheduled_label;
       }
