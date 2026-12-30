@@ -11,6 +11,7 @@
   Updated: 2026-09-17 14:20 UTC  |  Video is now a click-to-play featured poster (opens a modal); restored the 3 image cards
   Updated: 2026-09-17 14:38 UTC  |  Video plays via a shared modal for ANY poster (static + Supabase-hydrated); grid keeps images, video is a click-to-play poster card
   Updated: 2026-09-17 15:05 UTC  |  Film now plays IN PLACE in the main "Watch" window (no popup); video rows kept out of the photo grid
+  Updated: 2026-12-30 06:09 UTC  |  Added 1st annual 50/50 raffle winner (Dec 28, 2026) as the first entry in the winners history
 -->
 <html lang="en">
 <head>
@@ -174,7 +175,7 @@
   </section>
 
   <!-- ===== RAFFLE WINNERS ===== -->
-  <section class="section">
+  <section class="section" id="winners" style="scroll-margin-top:90px">
     <div class="container">
       <div class="section-head center" style="margin-inline:auto" data-reveal>
         <img src="assets/img/logo-jack.png" alt="Jacks of All Trades Community Development" style="width:118px;height:auto;display:block;margin:0 auto 1.2rem">
@@ -182,14 +183,24 @@
         <h2>50/50 raffle winners</h2>
         <p class="lead">Winners are drawn at random and announced here after each event. Yours could be next.</p>
       </div>
+      <!-- Winner history: permanent entries, newest first. Copy this block for each new raffle. -->
+      <article class="split" id="winner-2026" style="align-items:center;margin-bottom:clamp(32px,5vw,56px);scroll-margin-top:90px">
+        <a href="assets/img/raffle-winner-1_2026-12-30_0608.jpg" target="_blank" rel="noopener" data-reveal style="display:block;max-width:560px;width:100%;margin-inline:auto"><img src="assets/img/raffle-winner-1_2026-12-30_0608.jpg" width="1080" height="1072" loading="lazy" alt="Congratulations to the Jacks of All Trades first annual 50/50 raffle winner: a smiling couple in Detroit Lions gear on the sideline at Ford Field, December 28, 2026" style="width:100%;height:auto;display:block;border-radius:4.5%;box-shadow:var(--shadow-md)"></a>
+        <div data-reveal data-delay="1">
+          <span class="eyebrow">First Annual &middot; 2026</span>
+          <h3>Our first 50/50 raffle winner</h3>
+          <p class="lead">Congratulations from all of us at Jacks of All Trades! Half the pot goes home with our winner, and the other half goes to work rebuilding a Detroit home.</p>
+          <p class="text-soft">December 28, 2026 &middot; Ford Field &middot; Lions vs. Giants</p>
+        </div>
+      </article>
       <div class="grid grid-2" data-winners>
         <!-- Hydrated from Supabase (raffle_winners). Static fallback: -->
         <div class="winner-card" data-reveal>
           <svg class="winner-photo" viewBox="0 0 24 24" fill="none" stroke="#a2822f" stroke-width="1.5" style="padding:14px"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 4H4v2a4 4 0 0 0 3 3.87M17 4h3v2a4 4 0 0 1-3 3.87" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div>
-            <h4>Winners announced after the next draw</h4>
-            <div class="prize">Mon, Dec 28, 2026</div>
-            <div class="w-meta">MNF Halftime &middot; Ford Field &middot; Lions vs. Giants</div>
+            <h4>The next winner could be you</h4>
+            <div class="prize">Next raffle</div>
+            <div class="w-meta">Future winners join our history right here.</div>
           </div>
         </div>
         <div class="winner-card" data-reveal data-delay="1">
